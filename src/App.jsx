@@ -1,50 +1,36 @@
-import { useState } from "react";
+import Loader from "./components/Loader";
 import TopBar from "./components/TopBar";
 import Header from "./components/Header";
-import Hero from "./components/Hero";
-import Services from "./components/Services";
-import Fleet from "./components/Fleet";
-import Destinations from "./components/Destinations";
-import Events from "./components/Events";
-import WhyUs from "./components/WhyUs";
-import Enquiry from "./components/Enquiry";
-
-import Cta from "./components/Cta";
+import Home from "./components/Home";
+import About from "./components/About";
+import ServicesPage from "./components/ServicesPage";
+import FleetPage from "./components/FleetPage";
+import ToursPage from "./components/ToursPage";
+import ContactPage from "./components/ContactPage";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 import Toast from "./components/Toast";
-import Loader from "./components/Loader";
-import useReveal from "./hooks/useReveal";
+import useRoute from "./hooks/useRoute";
 import useToast from "./hooks/useToast";
-import { go } from "./utils/helpers";
 
 export default function App() {
-  const [minSeats, setMinSeats] = useState(0);
-  const [details, setDetails] = useState("");
   const [toast, notify] = useToast();
-  useReveal();
+  const route = useRoute(); // "home", "about", "services", "fleet", "tours", "contact"
 
-  const startQuote = (text, message) => {
-    setDetails(text);
-    notify(message);
-    go("enquiry");
-  };
+  let page;
+  if (route === "about") page = <About />;
+  else if (route === "services") page = <ServicesPage />;
+  else if (route === "fleet") page = <FleetPage />;
+  else if (route === "tours") page = <ToursPage />;
+  else if (route === "contact") page = <ContactPage />;
+  else page = <Home notify={notify} />;
 
   return (
     <>
       <Loader />
       <TopBar />
       <Header />
-      <main id="top">
-        <Hero onSearch={(seats) => { setMinSeats(seats); go("fleet"); }} />
-        <Services />
-        <Fleet minSeats={minSeats} setMinSeats={setMinSeats} onQuote={startQuote} />
-        <Destinations onQuote={startQuote} />
-        <Events />
-                       <WhyUs />
-        <Enquiry details={details} setDetails={setDetails} notify={notify} />
-        <Cta />
-      </main>
+      {page}
       <Footer />
       <WhatsAppButton />
       <Toast message={toast} />

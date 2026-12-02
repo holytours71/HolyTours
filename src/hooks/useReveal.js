@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 // Fades in every element with the "rv" class when it scrolls into view.
-export default function useReveal() {
+export default function useReveal(page) {
   useEffect(() => {
     const els = document.querySelectorAll(".rv");
     if (!("IntersectionObserver" in window)) {
@@ -20,5 +20,4 @@ export default function useReveal() {
     );
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
-  }, []);
-}
+  }, [page]);}
